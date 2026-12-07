@@ -24,7 +24,7 @@ jobs:
 
       - name: Instalar dependências e gerar build web
         run: |
-          npm install
+          npm install --legacy-peer-deps
           npm run build
           if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
@@ -33,7 +33,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/upload-keystore.jks
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | tr -d '\n\r ' | base64 -d > app/upload-keystore.jks
           ./gradlew bundleRelease \
             -Pandroid.injected.signing.store.file="$(pwd)/app/upload-keystore.jks" \
             -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD }}" \
