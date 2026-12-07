@@ -15,7 +15,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Configurar Java 21
         uses: actions/setup-java@v4
@@ -25,8 +24,9 @@ jobs:
 
       - name: Instalar dependências e gerar build web
         run: |
-          npm ci
+          npm install
           npm run build
+          if [ ! -d "android" ]; then npx cap add android; fi
           npx cap sync android
 
       - name: Compilar e assinar o AAB
