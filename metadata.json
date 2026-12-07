@@ -1,0 +1,6 @@
+{
+  "name": "Qual Compensa? — Comparador de Preços",
+  "description": "Compare o preço real de produtos similares por peso, volume, comprimento ou unidades e descubra qual embalagem é mais vantajosa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
