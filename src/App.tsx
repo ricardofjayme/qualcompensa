@@ -33,11 +33,11 @@ function createEmptyProducts(categoryId: MeasureCategory): ProductInput[] {
 }
 
 export default function App() {
-  const [categoryId, setCategoryId] = useState<MeasureCategory>('length');
-  const [products, setProducts] = useState<ProductInput[]>(() =>
-    createInitialProductsFromPreset(PRESETS[0])
-  );
-  const [activePresetId, setActivePresetId] = useState<string | null>(PRESETS[0].id);
+  const [categoryId, setCategoryId] = useState<MeasureCategory>('weight');
+const [products, setProducts] = useState<ProductInput[]>(() =>
+  createEmptyProducts('weight')
+);
+const [activePresetId, setActivePresetId] = useState<string | null>(null);
 
   const category = CATEGORIES[categoryId];
 
